@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>My 3D character</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #aeb6c2;
+        font:
+          500 15px/1.2 system-ui,
+          "Segoe UI",
+          sans-serif;
+        color: #16202e;
+      }
+      #stage {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+      }
+      #stage canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      #load {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 10px 12px max(12px, env(safe-area-inset-bottom));
+        display: grid;
+        gap: 8px;
+        background: #dfe4eb;
+        border-top: 1px solid #8d99aa;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .row span {
+        font-size: 13px;
+        color: #3c4858;
+        min-width: 38px;
+      }
+      .row .gap {
+        margin-left: 14px;
+        min-width: 0;
+      }
+      button {
+        font: inherit;
+        min-height: 42px;
+        padding: 0 13px;
+        border-radius: 10px;
+        border: 1.5px solid #5d6b80;
+        background: #e9edf3;
+        color: #16202e;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled, [aria-pressed="true"]) {
+        background: #fff;
+      }
+      button[aria-pressed="true"] {
+        background: #2443b8;
+        border-color: #2443b8;
+        color: #fff;
+      }
+      button[aria-pressed="true"]:hover:not(:disabled) {
+        background: #1b3494;
+        border-color: #1b3494;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      button:focus-visible {
+        outline: 3px solid #ffb300;
+        outline-offset: 2px;
+      }
+      @media (max-width: 640px) {
+        .row {
+          flex-wrap: nowrap;
+          justify-content: flex-start;
+          overflow-x: auto;
+          scrollbar-width: none;
+          margin: 0 -12px;
+          padding: 2px 12px;
+        }
+        .row button {
+          white-space: nowrap;
+          flex: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <div id="load">Loading…</div>
+    <nav aria-label="Character controls">
+      <div class="row">
+        <span>Move</span><button data-m="Idle" aria-pressed="true">Stand</button
+        ><button data-m="Walk" aria-pressed="false">Walk</button
+        ><button data-m="Pockets" aria-pressed="false">Hands in pockets</button
+        ><button data-m="Stroll" aria-pressed="false">Pocket walk</button
+        ><button data-m="Run" aria-pressed="false">Run</button><button data-m="Wave" aria-pressed="false">Wave</button
+        ><button data-m="Clap" aria-pressed="false">Clap</button
+        ><button data-m="ThumbsUp" aria-pressed="false">Thumbs up</button
+        ><button data-m="Peace" aria-pressed="false">Peace</button
+        ><button data-m="Count" aria-pressed="false">Count</button
+        ><button data-m="Shrug" aria-pressed="false">Shrug</button
+        ><button data-m="Think" aria-pressed="false">Think</button
+        ><button data-m="Laugh" aria-pressed="false">Laugh</button
+        ><button data-m="Jump" aria-pressed="false">Jump</button
+        ><button data-m="Backflip" aria-pressed="false">Backflip</button
+        ><button data-m="Dance" aria-pressed="false">Dance</button
+        ><button data-m="Talk" aria-pressed="false">Explain</button>
+      </div>
+      <div class="row">
+        <span>Face</span><button data-f="Auto" aria-pressed="true">Auto</button
+        ><button data-f="Smile" aria-pressed="false">Smile</button
+        ><button data-f="Grin" aria-pressed="false">Big smile</button
+        ><button data-f="Surprised" aria-pressed="false">Surprised</button
+        ><button data-f="Sad" aria-pressed="false">Sad</button><button data-f="Angry" aria-pressed="false">Angry</button
+        ><button data-f="Wink" aria-pressed="false">Wink</button
+        ><button data-f="Talk" aria-pressed="false">Talk</button>
+      </div>
+      <div class="row">
+        <span id="wear-wrap"
+          ><span>Wear</span><button data-k="hoodie">Hoodie</button><button data-k="cap">Cap</button
+          ><button data-k="chain">Chain</button><button data-k="shoes">Shoes</button><span class="gap"></span
+        ></span><span>View</span
+        ><button data-v="full">Full</button><button data-v="face">Face</button><button data-v="back">Back</button
+        ><button data-v="hand">Hand</button><button data-k="spin">Spin</button>
+      </div>
+    </nav>
+    <script type="text/plain" id="glb">
+      @GLB@
+    </script>
+    <script>
+      @JS@
+    </script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+# people stay private: only the empty template is shared
+characters/*
+!characters/_template/
+
+node_modules/
+__pycache__/
+*.blend1
+*.log
+live/models/*.task
+live/wasm/
+live/worker.js

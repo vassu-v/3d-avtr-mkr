@@ -1,0 +1,12 @@
+{
+  "name": "character-viewer",
+  "private": true,
+  "description": "One offline HTML page that shows the character. Built by pipeline/viewer.py.",
+  "dependencies": {
+    "three": "0.187.0",
+    "@mediapipe/tasks-vision": "1.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

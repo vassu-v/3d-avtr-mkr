@@ -1,0 +1,10 @@
+# Python 3.10, versions this was built with
+numpy==2.2.6
+scipy==1.15.3
+scikit-image==0.25.2
+numba==0.67.0
+pillow==12.3.0
+rembg==2.0.69
+onnxruntime==1.23.2
+mediapipe==1.0.1
+opencv-python-headless==5.0.0.93
